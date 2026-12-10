@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uranium Chemistry: Class 12 NCERT Reactions with Animations | Download APK</title>
+<meta name="description" content="Uranium Chemistry is a free Android app to memorize Class 12 NCERT chemistry reactions. Answer a question, then watch the electrons move in a short animation of the reaction. Download the APK.">
+<meta name="keywords" content="Uranium Chemistry, Uranium Chemistry APK, Class 12 chemistry reactions app, NCERT organic chemistry reactions, reaction mechanism animation, NEET chemistry revision">
+<link rel="canonical" href="https://uranium-chemistry.neutron235.workers.dev/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Uranium Chemistry: Learn Reactions by Watching Them">
+<meta property="og:description" content="Free Android app for Class 12 NCERT chemistry reactions. Quiz, key concept, and a short animation for every reaction.">
+<meta property="og:url" content="https://uranium-chemistry.neutron235.workers.dev/">
+<meta name="twitter:card" content="summary">
+<!-- GOOGLE SEARCH CONSOLE: when Google gives you a verification tag, paste it on the next line -->
+<!-- <meta name="google-site-verification" content="PASTE_CODE_HERE"> -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Uranium Chemistry","operatingSystem":"Android","applicationCategory":"EducationalApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"url":"https://uranium-chemistry.neutron235.workers.dev/"}
+</script>
+<meta name="theme-color" content="#05070f">
+<style>
+:root{
+  --ink:#05070f; --ink2:#0b1024; --text:#f2f5ff; --muted:#9aa5c7; --line:rgba(255,255,255,.12);
+  --violet:#7c5cff; --teal:#2de2c8; --pink:#ff5ca8; --uranium:#b8ff4d; --amber:#ffc857; --blue:#4da3ff; --red:#ff5c7a; --cyan:#7cf0ff;
+  --font:"Avenir Next","Segoe UI",Roboto,system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--text);font-family:var(--font);line-height:1.6;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse 70% 50% at 15% -5%,rgba(124,92,255,.28),transparent 65%),
+             radial-gradient(ellipse 60% 45% at 95% 100%,rgba(45,226,200,.16),transparent 65%),
+             linear-gradient(180deg,var(--ink),var(--ink2))}
+#fx{position:fixed;inset:0;z-index:0;pointer-events:none}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--violet),var(--teal),var(--uranium));z-index:50}
+main,footer{position:relative;z-index:1}
+section{max-width:1040px;margin:0 auto;padding:44px 20px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+
+/* HERO */
+.hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:34px;padding-bottom:20px}
+.logo{width:min(210px,56vw);aspect-ratio:1;position:relative;animation:logoin 1s cubic-bezier(.2,1.1,.3,1) both}
+.logo::before{content:"";position:absolute;inset:-22%;border-radius:50%;background:radial-gradient(circle,rgba(184,255,77,.22),rgba(124,92,255,.16) 45%,transparent 70%);animation:glow 3.6s ease-in-out infinite}
+.logo svg{position:relative;width:100%;height:100%;display:block}
+h1{margin-top:22px;display:flex;flex-wrap:wrap;justify-content:center;gap:0 .38em;font-size:clamp(2rem,8.2vw,3.9rem);font-weight:800;letter-spacing:.06em;line-height:1.08;color:#fff;text-shadow:0 0 22px rgba(124,92,255,.7),0 0 60px rgba(45,226,200,.28)}
+h1 .w{display:inline-block;white-space:nowrap}
+h1 .l{display:inline-block;opacity:0;animation:letter .6s cubic-bezier(.2,.9,.3,1.2) both}
+.tag{margin-top:14px;max-width:34ch;color:var(--muted);font-size:clamp(1rem,2.6vw,1.2rem);animation:rise .7s .7s both}
+.cta{margin-top:24px;display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:center;animation:rise .7s .9s both}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 30px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:linear-gradient(135deg,#6b4dff,#0f8f83);color:#fff;font:700 1rem var(--font);letter-spacing:.02em;text-decoration:none;cursor:pointer;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 34px rgba(124,92,255,.5)}
+.btn svg{width:20px;height:20px}
+.btn.ghost{background:transparent;border-color:var(--line);color:var(--text);font-weight:600}
+.btn.ghost:hover{border-color:var(--teal);box-shadow:0 6px 26px rgba(45,226,200,.22)}
+
+/* HEADINGS */
+h2{font-size:clamp(1.5rem,4.4vw,2.15rem);line-height:1.2;letter-spacing:.005em;margin-bottom:10px}
+.lead{color:var(--muted);max-width:62ch;margin-bottom:26px;font-size:1rem}
+
+/* DEMO */
+.demo{display:grid;gap:22px}
+.demo-card{border:1px solid var(--line);border-radius:22px;padding:14px;background:linear-gradient(160deg,rgba(124,92,255,.12),rgba(11,16,36,.75) 55%);box-shadow:0 20px 70px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.02) inset}
+.stage-wrap{position:relative;border-radius:16px;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,rgba(45,226,200,.07),rgba(5,7,15,.7) 70%);border:1px solid rgba(255,255,255,.07)}
+#stage{display:block;width:100%;height:auto;aspect-ratio:480/270}
+#stage text{font-family:var(--font)}
+.eq{position:absolute;left:12px;top:10px;font-size:.82rem;color:var(--muted);letter-spacing:.01em}
+.cap-row{margin:14px 6px 4px;min-height:3.6em}
+.step-name{font-weight:700;color:var(--teal);font-size:.92rem}
+#cap{margin-top:2px;font-size:1.05rem;color:var(--text)}
+.ctrl{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 4px 2px;flex-wrap:wrap}
+.btns{display:flex;gap:8px}
+.cbtn{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--text);display:grid;place-items:center;cursor:pointer;transition:background .2s,border-color .2s}
+.cbtn:hover{background:rgba(255,255,255,.12);border-color:var(--teal)}
+.cbtn svg{width:20px;height:20px}
+.cbtn.play{background:linear-gradient(135deg,#6b4dff,#0f8f83);border-color:rgba(255,255,255,.3)}
+.dots{display:flex;gap:8px}
+.dot{width:11px;height:11px;border-radius:50%;border:0;background:rgba(255,255,255,.2);cursor:pointer;padding:0;transition:background .25s,transform .25s}
+.dot.on{background:var(--uranium);transform:scale(1.35)}
+.dot::after{content:"";position:absolute;inset:-9px}
+.dot{position:relative}
+.arr{stroke-dasharray:1;stroke-dashoffset:1;opacity:0;animation:draw .9s ease-out forwards}
+.enter{animation:enter .9s ease-out both}
+.leave{animation:leave 1.4s .5s ease-in both}
+.pop{transform-box:fill-box;transform-origin:center;animation:pop .5s .5s both cubic-bezier(.2,1.6,.4,1)}
+.fr{animation:fade .45s ease both}
+
+/* HOW */
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.how div{padding:22px 20px 22px 0}
+.how b{display:block;font-size:1.05rem;margin-bottom:4px}
+.how .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;margin-bottom:10px;font-weight:800;font-size:.9rem;color:var(--ink);background:linear-gradient(135deg,var(--teal),var(--uranium))}
+.how p{color:var(--muted);font-size:.93rem}
+
+/* FEATURES */
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));column-gap:44px}
+.f{display:flex;gap:14px;padding:18px 0;border-bottom:1px solid var(--line)}
+.f i{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.06);border:1px solid var(--line)}
+.f svg{width:22px;height:22px;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.f h3{font-size:1.02rem;margin-bottom:2px}
+.f p{color:var(--muted);font-size:.92rem}
+
+/* CHAPTERS */
+.chs{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:rgba(11,16,36,.7)}
+.ch{display:flex;gap:14px;padding:16px 18px;border-bottom:1px solid var(--line);border-left:5px solid var(--c)}
+.ch:last-child{border-bottom:0}
+.ch b{display:block;font-size:1rem}
+.ch span{color:var(--muted);font-size:.9rem}
+.ch em{font-style:normal;font-size:.75rem;font-weight:700;color:var(--ink);background:var(--amber);border-radius:999px;padding:2px 9px;margin-left:8px;vertical-align:middle}
+.ch .num{flex:none;min-width:46px;font-weight:800;color:var(--c)}
+
+/* NUMBERS */
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px}
+.num-b{padding:4px 0 4px 16px;border-left:2px solid var(--line)}
+.num-b b{display:block;font-size:2.3rem;line-height:1.1;background:linear-gradient(135deg,var(--violet),var(--teal) 60%,var(--uranium));-webkit-background-clip:text;background-clip:text;color:transparent}
+.num-b small{color:var(--muted)}
+
+/* TABLE */
+.tbl{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:rgba(11,16,36,.75)}
+table{width:100%;border-collapse:collapse}
+th,td{padding:12px 18px;text-align:left;border-bottom:1px solid var(--line)}
+th{width:40%;color:var(--muted);font-weight:600}
+td{font-weight:700;color:#fff;word-break:break-word}
+tr:last-child th,tr:last-child td{border-bottom:0}
+tbody tr:hover{background:rgba(124,92,255,.08)}
+.copy{margin-left:10px;background:none;border:1px solid var(--line);color:var(--teal);border-radius:8px;padding:2px 10px;cursor:pointer;font:600 .75rem var(--font)}
+.copy:hover{background:rgba(45,226,200,.12)}
+
+/* DOWNLOAD */
+.dl{text-align:center}
+.dl .lead{margin-inline:auto}
+.dl .btn{padding:17px 44px;font-size:1.1rem}
+.copylink{display:none;margin:14px auto 0;background:none;border:1px solid var(--line);color:var(--teal);border-radius:999px;padding:6px 16px;cursor:pointer;font:600 .82rem var(--font)}
+.copylink.show{display:block}
+.bar{width:min(340px,80%);height:6px;margin:18px auto 0;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden;opacity:0;transition:opacity .3s}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--violet),var(--teal),var(--uranium))}
+.bar.on{opacity:1}
+.bar.on i{animation:fill 2.2s ease-out forwards}
+.note{margin-top:12px;color:var(--muted);font-size:.9rem;min-height:1.4em}
+
+/* FAQ */
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--teal);font-size:1.3rem;line-height:1;transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin-top:8px;color:var(--muted);max-width:66ch;font-size:.95rem}
+
+footer{text-align:center;padding:22px 20px 30px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+footer b{color:var(--uranium)}
+
+@keyframes logoin{from{opacity:0;transform:scale(.3) rotate(-120deg)}to{opacity:1;transform:none}}
+@keyframes glow{0%,100%{transform:scale(.95);opacity:.8}50%{transform:scale(1.08);opacity:1}}
+@keyframes letter{from{opacity:0;transform:translateY(24px) scale(.75);filter:blur(7px)}to{opacity:1;transform:none;filter:none}}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes fill{to{width:100%}}
+@keyframes draw{0%{opacity:1;stroke-dashoffset:1}100%{opacity:1;stroke-dashoffset:0}}
+@keyframes enter{from{opacity:0;transform:translate(70px,-12px)}to{opacity:1;transform:none}}
+@keyframes leave{from{opacity:1;transform:none}to{opacity:0;transform:translate(70px,-10px)}}
+@keyframes pop{from{opacity:0;transform:scale(0)}to{opacity:1;transform:scale(1)}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
+  .arr{opacity:1;stroke-dashoffset:0}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="logo" id="logo">
+      <svg id="logoSvg" viewBox="0 0 200 200" role="img" aria-label="Uranium Chemistry logo: an atom inside a benzene ring">
+        <defs>
+          <linearGradient id="hexG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset=".55" stop-color="#2de2c8"/><stop offset="1" stop-color="#b8ff4d"/></linearGradient>
+          <radialGradient id="nucG" cx="35%" cy="32%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset=".3" stop-color="#d9ff8a"/><stop offset=".7" stop-color="#b8ff4d"/><stop offset="1" stop-color="#4f8a10"/></radialGradient>
+          <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>
+        </defs>
+        <polygon points="100,8 179.7,54 179.7,146 100,192 20.3,146 20.3,54" fill="rgba(11,16,36,.85)" stroke="url(#hexG)" stroke-width="5" stroke-linejoin="round"/>
+        <circle cx="100" cy="100" r="66" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="1.5"/>
+        <g fill="none" stroke="#b8ff4d" stroke-width="1.8" opacity=".85">
+          <ellipse cx="100" cy="100" rx="58" ry="21"/>
+          <ellipse cx="100" cy="100" rx="58" ry="21" transform="rotate(60 100 100)"/>
+          <ellipse cx="100" cy="100" rx="58" ry="21" transform="rotate(120 100 100)"/>
+        </g>
+        <g fill="#2de2c8">
+          <circle r="4.6"><animateMotion dur="5s" repeatCount="indefinite" path="M42,100 a58,21 0 1,0 116,0 a58,21 0 1,0 -116,0"/></circle>
+          <g transform="rotate(60 100 100)"><circle r="4.6" fill="#7c5cff"><animateMotion dur="6.5s" repeatCount="indefinite" path="M42,100 a58,21 0 1,0 116,0 a58,21 0 1,0 -116,0"/></circle></g>
+          <g transform="rotate(120 100 100)"><circle r="4.6" fill="#ff5ca8"><animateMotion dur="8s" repeatCount="indefinite" path="M42,100 a58,21 0 1,0 116,0 a58,21 0 1,0 -116,0"/></circle></g>
+        </g>
+        <circle cx="100" cy="100" r="17" fill="#b8ff4d" opacity=".55" filter="url(#soft)"/>
+        <circle cx="100" cy="100" r="11" fill="url(#nucG)"/>
+      </svg>
+    </div>
+    <h1 id="title" aria-label="Uranium Chemistry"></h1>
+    <p class="tag">Learn Class 12 NCERT reactions by watching them happen.</p>
+    <div class="cta">
+      <a class="btn" href="#download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13m0 0l-5-5m5 5l5-5M5 21h14"/></svg>Download APK</a>
+      <a class="btn ghost" href="#demo">Watch a reaction</a>
+    </div>
+  </section>
+
+  <!-- LIVE DEMO -->
+  <section id="demo" class="demo">
+    <div>
+      <h2>See how ethene becomes ethanol</h2>
+      <p class="lead">Every reaction in the app plays a short animation like this one. Curved arrows show where the electrons go, and bonds break and form as you watch. Use the buttons to go step by step.</p>
+    </div>
+    <div class="demo-card">
+      <div class="stage-wrap">
+        <div class="eq" id="eq">Ethene + H₂O / H⁺ gives ethanol</div>
+        <svg id="stage" viewBox="0 0 480 270" role="img" aria-label="Animation of the acid-catalysed hydration of ethene">
+          <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7cf0ff"/></marker></defs>
+          <g id="fr"></g>
+        </svg>
+      </div>
+      <div class="cap-row" aria-live="polite">
+        <div class="step-name" id="stepName"></div>
+        <div id="cap"></div>
+      </div>
+      <div class="ctrl">
+        <div class="btns">
+          <button class="cbtn" id="prev" type="button" aria-label="Previous frame"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9.5 12z"/></svg></button>
+          <button class="cbtn play" id="play" type="button" aria-label="Pause"><svg id="playIc" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+          <button class="cbtn" id="next" type="button" aria-label="Next frame"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5l10.5 7L4 19z"/></svg></button>
+        </div>
+        <div class="dots" id="dots" role="tablist" aria-label="Animation frames"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW -->
+  <section id="how">
+    <h2>Answer first, then see why</h2>
+    <p class="lead">It feels like a quiz, but every answer teaches you something.</p>
+    <div class="how">
+      <div><span class="n">1</span><b>Pick a chapter</b><p>Choose Organic, d &amp; f Block or Electrochemistry, then a category such as Alcohol or Aldehyde.</p></div>
+      <div><span class="n">2</span><b>Choose the product</b><p>You see the reactant and the reagents. Pick the right answer from five options.</p></div>
+      <div><span class="n">3</span><b>Watch the reaction</b><p>Each answer opens the key concept and a short animation of the electrons moving.</p></div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="about">
+    <h2>Built for remembering reactions</h2>
+    <p class="lead">Reading a reaction list again and again does not stick. Seeing the mechanism and being tested on it does.</p>
+    <div class="feat">
+      <div class="f"><i style="color:var(--cyan)"><svg viewBox="0 0 24 24" stroke="currentColor"><path d="M4 17C4 8 12 5 19 9"/><path d="M15 6l4 3-4 3"/></svg></i><div><h3>Animated reactions</h3><p>Electron arrows, breaking and forming bonds, and moving charges. Short and clear, not a video.</p></div></div>
+      <div class="f"><i style="color:var(--teal)"><svg viewBox="0 0 24 24" stroke="currentColor"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.6 2.6 0 115 .6c0 1.7-2.5 2-2.5 3.6M12 17h.01"/></svg></i><div><h3>Five-option questions</h3><p>The correct answer opens a key concept from the NCERT notes. A wrong answer lets you retry, reattempt or watch the animation.</p></div></div>
+      <div class="f"><i style="color:var(--pink)"><svg viewBox="0 0 24 24" stroke="currentColor"><path d="M4 8h14M14 4l4 4-4 4"/><path d="M20 16H6M10 12l-4 4 4 4"/></svg></i><div><h3>Reverse questions</h3><p>See the product and find the reagent, or find the starting material. This trains the memory exams test.</p></div></div>
+      <div class="f"><i style="color:var(--uranium)"><svg viewBox="0 0 24 24" stroke="currentColor"><path d="M6 4h12v17l-6-4-6 4z"/></svg></i><div><h3>Continue where you stopped</h3><p>Your practice set is saved. Leave any time, come back to the same question, or restart. No question repeats inside a set.</p></div></div>
+      <div class="f"><i style="color:var(--amber)"><svg viewBox="0 0 24 24" stroke="currentColor"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12h.01"/></svg></i><div><h3>Your weak points, listed</h3><p>Every mistake is saved. The app shows which reactions and sections need work and lets you practise only those.</p></div></div>
+      <div class="f"><i style="color:var(--violet)"><svg viewBox="0 0 24 24" stroke="currentColor"><path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z"/><circle cx="12" cy="12" r="3.4"/></svg></i><div><h3>Easy-to-read structures</h3><p>Molecules are drawn so you recognise them at a glance, with colour for each functional group.</p></div></div>
+      <div class="f"><i style="color:var(--blue)"><svg viewBox="0 0 24 24" stroke="currentColor"><path d="M5 12.5a10 10 0 0114 0M8.5 16a5 5 0 017 0M12 19.5h.01"/><path d="M4 4l16 16"/></svg></i><div><h3>Works offline</h3><p>All reactions are inside the app. Study anywhere, with no internet and no sign-in.</p></div></div>
+      <div class="f"><i style="color:var(--red)"><svg viewBox="0 0 24 24" stroke="currentColor"><path d="M6 4h12M6 9h12M9 4c6 0 6 8 0 8H8l8 8"/></svg></i><div><h3>Free</h3><p>No subscription, no ads, no hidden cost.</p></div></div>
+    </div>
+  </section>
+
+  <!-- CHAPTERS -->
+  <section id="chapters">
+    <h2>What is inside</h2>
+    <p class="lead">Reactions from the NCERT Class 12 chemistry chapters below.</p>
+    <div class="chs" id="chs">
+      <div class="ch" data-id="ch6" style="--c:var(--violet)"><span class="num">Ch 6</span><div><b>Haloalkanes and Haloarenes</b><span>Preparation, SN1 and SN2, elimination, Grignard and Wurtz, reactions of haloarenes.</span></div></div>
+      <div class="ch" data-id="ch7" style="--c:var(--teal)"><span class="num">Ch 7</span><div><b>Alcohols, Phenols and Ethers</b><span>Hydration, Lucas test, Kolbe and Reimer-Tiemann, Williamson synthesis, ether cleavage.</span></div></div>
+      <div class="ch" data-id="ch8" style="--c:var(--pink)"><span class="num">Ch 8</span><div><b>Aldehydes, Ketones and Carboxylic Acids</b><span>Rosenmund, aldol, Cannizzaro, Clemmensen, Wolff-Kishner, HVZ, esterification.</span></div></div>
+      <div class="ch" data-id="ch4" style="--c:var(--amber)"><span class="num">Ch 4</span><div><b>The d- and f-Block Elements</b><span>K₂Cr₂O₇ and KMnO₄ preparation and oxidising reactions, lanthanoid reactions.</span></div></div>
+      <div class="ch" data-id="ch2" style="--c:var(--uranium)"><span class="num">Ch 2</span><div><b>Electrochemistry</b><span>Dry cell, mercury cell, lead storage battery, fuel cell and rusting of iron.</span></div></div>
+    </div>
+  </section>
+
+  <!-- NUMBERS -->
+  <section id="numbers">
+    <div class="nums">
+      <div class="num-b"><b data-key="reactions" data-n="0">0</b><small>reactions</small></div>
+      <div class="num-b"><b data-key="mechanisms" data-n="0">0</b><small>full mechanism animations</small></div>
+      <div class="num-b"><b data-key="chapters" data-n="0">0</b><small>NCERT chapters</small></div>
+      <div class="num-b"><b data-n="0" data-prefix="₹">₹0</b><small>to use</small></div>
+    </div>
+  </section>
+
+  <!-- DETAILS -->
+  <section id="details">
+    <h2>App details</h2>
+    <p class="lead">Everything about the current release.</p>
+    <div class="tbl"><table><tbody id="specs"></tbody></table></div>
+  </section>
+
+  <!-- DOWNLOAD -->
+  <section class="dl" id="download">
+    <h2>Start learning reactions</h2>
+    <p class="lead">Download the APK, install it, and open your first question.</p>
+    <a class="btn" id="dlBtn" href="#">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13m0 0l-5-5m5 5l5-5M5 21h14"/></svg>
+      Download APK
+    </a>
+    <div class="bar" id="bar"><i></i></div>
+    <button class="copylink" id="copyLink" type="button">Copy direct link</button>
+    <p class="note" id="note">Android only. Allow "Install unknown apps" when your phone asks.</p>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <h2>Questions</h2>
+    <details><summary>Is Uranium Chemistry free?</summary><p>Yes. There is no subscription, no sign-up and no payment.</p></details>
+    <details><summary>Does it need internet?</summary><p>Only to download the APK. The reactions, questions and animations are stored inside the app, so you can study offline.</p></details>
+    <details><summary>Which syllabus does it follow?</summary><p>The reactions come from NCERT Class 12 chemistry: Haloalkanes and Haloarenes, Alcohols Phenols and Ethers, Aldehydes Ketones and Carboxylic Acids, d- and f-Block Elements, and Electrochemistry.</p></details>
+    <details><summary>Where is my progress saved?</summary><p>On your phone. Uninstalling the app removes it, so update the app instead of uninstalling it.</p></details>
+    <details><summary>How do I install the APK?</summary><p>Download the file, open it, and allow "Install unknown apps" for your browser when Android asks. Then tap Install.</p></details>
+  </section>
+</main>
+
+<footer>
+  <p><b>Uranium Chemistry</b>, a Uranium project</p>
+</footer>
+
+<script>
+/* ================================================================
+   Values you change (download link, version, size, date, counts)
+   live in the separate file  config.json  next to this page.
+   Edit config.json only. The values below are backups used if
+   config.json can't be loaded.
+   ================================================================ */
+const CONFIG = {
+  apkUrl: "",
+  packageName: "com.aistudio.uraniumchem.kqvxzm",
+  version: "1.0",
+  updated: "10 Dec 2026",
+  size: "— MB",
+  requires: "Android 8.0 or higher",
+  reactions: 137,
+  mechanisms: 8,
+  chapters: 5,
+  comingSoon: ["ch4", "ch2"]
+};
+const specList = c => [
+  ["App name", "Uranium Chemistry"],
+  ["Package name", c.packageName, true],
+  ["Version", c.version],
+  ["Last updated", c.updated],
+  ["Size", c.size],
+  ["Requires", c.requires],
+  ["Price", "Free"],
+  ["Internet", "Not needed to study"]
+];
+
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (reduceMotion) document.getElementById("logoSvg").pauseAnimations();
+
+/* Title: letters rise in one by one (the page's single orchestrated entrance) */
+(function(){
+  const title = document.getElementById("title"); let i = 0;
+  ["URANIUM","CHEMISTRY"].forEach(word=>{
+    const w = document.createElement("span"); w.className = "w"; w.setAttribute("aria-hidden","true");
+    [...word].forEach(ch=>{
+      const s = document.createElement("span"); s.className = "l"; s.textContent = ch;
+      s.style.animationDelay = (i++ * 0.045) + "s"; w.appendChild(s);
+    });
+    title.appendChild(w);
+  });
+})();
+
+/* Spec table, stats, chapter badges, download link (rebuilt when config.json loads) */
+const specs = document.getElementById("specs");
+const cleanUrl = u => {
+  u = String(u||"").trim();
+  if (/^https?:\/\//i.test(u)) return u;
+  if (u && !/\s/.test(u) && u.includes(".") && !/^PASTE/i.test(u)) return "https://" + u.replace(/^\/+/,"");
+  return "";
+};
+function render(){
+  specs.innerHTML = "";
+  specList(CONFIG).forEach(([k,v,copy])=>{
+    const tr = document.createElement("tr");
+    tr.innerHTML = "<th>"+k+"</th><td>"+v+(copy?' <button class="copy" type="button">Copy</button>':"")+"</td>";
+    specs.appendChild(tr);
+  });
+  document.querySelectorAll("[data-key]").forEach(b=>{ b.dataset.n = CONFIG[b.dataset.key]; if (b.dataset.done) b.textContent = CONFIG[b.dataset.key]+(b.dataset.suffix||""); });
+  document.querySelectorAll(".ch").forEach(el=>{
+    const soon = (CONFIG.comingSoon||[]).includes(el.dataset.id);
+    const old = el.querySelector("em"); if (old) old.remove();
+    if (soon) el.querySelector("b").insertAdjacentHTML("beforeend","<em>Coming soon</em>");
+  });
+  const b = document.getElementById("dlBtn"); b.href = cleanUrl(CONFIG.apkUrl) || "#";
+  document.getElementById("copyLink").classList.toggle("show", !!cleanUrl(CONFIG.apkUrl));
+}
+render();
+fetch("config.json?v="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(c=>{Object.assign(CONFIG,c);render();}).catch(()=>{});
+specs.addEventListener("click",e=>{
+  if (!e.target.classList.contains("copy")) return;
+  navigator.clipboard && navigator.clipboard.writeText(CONFIG.packageName);
+  e.target.textContent = "Copied!"; setTimeout(()=>e.target.textContent="Copy",1400);
+});
+
+/* Count-up numbers */
+const countUp = el=>{
+  const n = +el.dataset.n || 0, pre = el.dataset.prefix||"", t0 = performance.now(), d = reduceMotion ? 1 : 1200;
+  el.dataset.done = "1";
+  const step = t=>{ const p = Math.min((t-t0)/d,1); el.textContent = pre+Math.round(n*(1-Math.pow(1-p,3))); if (p<1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+};
+const io = new IntersectionObserver(es=>es.forEach(e=>{
+  if (!e.isIntersecting) return;
+  e.target.querySelectorAll("[data-n]").forEach(countUp);
+  io.unobserve(e.target);
+}),{threshold:.3});
+io.observe(document.getElementById("numbers"));
+
+/* Scroll progress */
+const prog = document.getElementById("progress");
+addEventListener("scroll",()=>{
+  const h = document.documentElement;
+  prog.style.width = (h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+"%";
+},{passive:true});
+
+/* Download button */
+const btn = document.getElementById("dlBtn"), bar = document.getElementById("bar"), note = document.getElementById("note");
+document.getElementById("copyLink").addEventListener("click",e=>{
+  const u = cleanUrl(CONFIG.apkUrl); if (!u) return;
+  (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>{e.target.textContent="Copied!"}).catch(()=>{prompt("Copy this link:",u)});
+  setTimeout(()=>e.target.textContent="Copy direct link",1600);
+});
+btn.addEventListener("click",e=>{
+  if (!cleanUrl(CONFIG.apkUrl)){ e.preventDefault(); note.textContent = "Download link not added yet."; return; }
+  bar.classList.remove("on"); void bar.offsetWidth; bar.classList.add("on");
+  note.textContent = "Download started. Check your notifications.";
+});
+
+/* ================================================================
+   LIVE REACTION DEMO: acid-catalysed hydration of ethene
+   Six frames, two per mechanism step: (a) electrons move, (b) result.
+   ================================================================ */
+const K = {ink:"#e8edff", blue:"#4da3ff", amber:"#ffc857", red:"#ff5c7a", cyan:"#7cf0ff", teal:"#2de2c8", mute:"#9aa5c7"};
+const tx = (x,y,t,f=K.ink,s=22,w=600)=>`<text x="${x}" y="${y}" fill="${f}" font-size="${s}" font-weight="${w}" text-anchor="middle" dominant-baseline="central">${t}</text>`;
+const bd = (x1,y1,x2,y2,c=K.ink)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="3" stroke-linecap="round"/>`;
+const dbl = (x1,y,x2)=>bd(x1,y-4.5,x2,y-4.5)+bd(x1,y+4.5,x2,y+4.5);
+const chg = (x,y,col=K.red)=>`<g class="pop"><circle cx="${x}" cy="${y}" r="9" fill="rgba(5,7,15,.85)" stroke="${col}" stroke-width="2"/><path d="M${x-4.5} ${y}h9M${x} ${y-4.5}v9" stroke="${col}" stroke-width="2" stroke-linecap="round"/></g>`;
+const lp  = (x,y)=>`<circle cx="${x}" cy="${y}" r="2.6" fill="${K.blue}"/><circle cx="${x+7}" cy="${y-2}" r="2.6" fill="${K.blue}"/>`;
+const ar  = (d,delay=.3)=>`<path class="arr" d="${d}" pathLength="1" style="animation-delay:${delay}s" fill="none" stroke="${K.cyan}" stroke-width="2.6" stroke-linecap="round" marker-end="url(#ah)"/>`;
+
+const FRAMES = [
+ {s:0, cap:"The π electrons of C=C attack H⁺ from the acid.", svg:
+  `${tx(120,190,"CH₂")}${tx(210,190,"CH₂")}${dbl(146,190,184)}
+   <g class="enter">${tx(350,70,"O")}${chg(374,56)}${bd(342,80,308,115)}${bd(358,80,392,115)}${bd(350,60,350,34)}${tx(300,126,"H",K.amber)}${tx(400,126,"H")}${tx(350,22,"H")}</g>
+   ${ar("M165 182 C190 112 250 96 290 118",.6)}${ar("M323 100 C300 94 310 68 335 68",1)}`},
+ {s:0, cap:"A carbocation forms. The leftover water leaves.", svg:
+  `${tx(110,190,"CH₃")}${bd(136,190,194,190)}${tx(220,190,"CH₂")}${chg(246,170)}
+   <g class="leave">${tx(360,90,"H₂O",K.blue)}</g>`},
+ {s:1, cap:"Water attacks the carbocation with a lone pair.", svg:
+  `${tx(110,190,"CH₃")}${bd(136,190,194,190)}${tx(220,190,"CH₂")}${chg(246,170)}
+   <g class="enter">${tx(360,120,"O",K.blue)}${lp(344,98)}${bd(354,131,337,150)}${bd(366,131,383,150)}${tx(332,160,"H")}${tx(388,160,"H")}</g>
+   ${ar("M344 92 C300 40 238 80 226 166",.6)}`},
+ {s:1, cap:"A C–O bond forms. This is the protonated alcohol.", svg:
+  `${tx(110,190,"CH₃")}${bd(136,190,194,190)}${tx(220,190,"CH₂")}${bd(244,190,298,190)}${tx(310,190,"O",K.blue)}${lp(298,166)}${chg(336,170)}
+   ${bd(306,200,295,222)}${bd(314,200,325,222)}${tx(290,232,"H")}${tx(332,232,"H")}`},
+ {s:2, cap:"A second water takes H⁺. The O–H electrons return to oxygen.", svg:
+  `${tx(110,190,"CH₃")}${bd(136,190,194,190)}${tx(220,190,"CH₂")}${bd(244,190,298,190)}${tx(310,190,"O",K.blue)}${lp(298,166)}${chg(336,170)}
+   ${bd(306,200,295,222)}${bd(314,200,325,222)}${tx(290,232,"H")}${tx(332,232,"H",K.amber)}
+   <g class="enter">${tx(425,200,"O",K.blue)}${lp(406,178)}${bd(417,210,404,228)}${bd(433,210,446,228)}${tx(400,238,"H")}${tx(450,238,"H")}</g>
+   ${ar("M408 176 C392 150 352 168 340 220",.6)}${ar("M321 213 C344 206 342 184 322 188",1)}`},
+ {s:2, cap:"Ethanol forms and H⁺ comes back, so the acid is only a catalyst.", svg:
+  `${tx(110,190,"CH₃")}${bd(136,190,194,190)}${tx(220,190,"CH₂")}${bd(244,190,284,190)}${tx(310,190,"OH")}
+   ${tx(215,238,"Ethanol",K.teal,20,700)}
+   <g class="enter">${tx(410,110,"H₃O⁺",K.amber,24,700)}${tx(410,140,"catalyst regenerated",K.mute,13,500)}</g>`}
+];
+const STEPS = ["Step 1 of 3: protonation","Step 2 of 3: water attacks","Step 3 of 3: deprotonation"];
+
+(function(){
+  const fr = document.getElementById("fr"), cap = document.getElementById("cap"), sn = document.getElementById("stepName");
+  const dots = document.getElementById("dots"), playBtn = document.getElementById("play"), ic = document.getElementById("playIc");
+  const PAUSE = '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>', PLAY = '<path d="M7 4v16l13-8z"/>';
+  let i = 0, playing = !reduceMotion, timer = null, visible = false;
+
+  FRAMES.forEach((_,k)=>{
+    const d = document.createElement("button"); d.type = "button"; d.className = "dot"; d.setAttribute("aria-label","Go to frame "+(k+1));
+    d.addEventListener("click",()=>{ go(k); });
+    dots.appendChild(d);
+  });
+  function show(k){
+    i = (k+FRAMES.length)%FRAMES.length;
+    fr.innerHTML = `<g class="fr">${FRAMES[i].svg}</g>`;
+    cap.textContent = FRAMES[i].cap; sn.textContent = STEPS[FRAMES[i].s];
+    [...dots.children].forEach((d,n)=>d.classList.toggle("on",n===i));
+  }
+  function schedule(){
+    clearTimeout(timer);
+    if (!playing || !visible) return;
+    timer = setTimeout(()=>{ show(i+1); schedule(); }, i===FRAMES.length-1 ? 3600 : (i%2===0 ? 3400 : 2800));
+  }
+  function go(k){ show(k); schedule(); }
+  function setPlaying(p){
+    playing = p; ic.innerHTML = p ? PAUSE : PLAY; playBtn.setAttribute("aria-label", p ? "Pause" : "Play"); schedule();
+  }
+  document.getElementById("prev").addEventListener("click",()=>{ setPlaying(false); show(i-1); });
+  document.getElementById("next").addEventListener("click",()=>{ setPlaying(false); show(i+1); });
+  playBtn.addEventListener("click",()=>setPlaying(!playing));
+  new IntersectionObserver(es=>{ visible = es[0].isIntersecting; schedule(); },{threshold:.35}).observe(document.querySelector(".demo-card"));
+  ic.innerHTML = playing ? PAUSE : PLAY; playBtn.setAttribute("aria-label", playing ? "Pause" : "Play");
+  show(0);
+})();
+
+/* ================================================================
+   Background: faint benzene lattice + drifting molecule network.
+   Lattice is drawn once; only the small network animates.
+   ================================================================ */
+(function(){
+  const cv = document.getElementById("fx"), ctx = cv.getContext("2d");
+  let w, h, dpr, nodes = [], lat = document.createElement("canvas");
+  const COLORS = ["124,92,255","45,226,200","255,92,168","184,255,77"];
+  function hex(c,x,y,r){ c.beginPath(); for (let k=0;k<6;k++){ const a = Math.PI/3*k+Math.PI/6; c[k?"lineTo":"moveTo"](x+r*Math.cos(a), y+r*Math.sin(a)); } c.closePath(); c.stroke(); }
+  function size(){
+    dpr = Math.min(devicePixelRatio||1,1.5); w = innerWidth; h = innerHeight;
+    cv.width = w*dpr; cv.height = h*dpr; cv.style.width = w+"px"; cv.style.height = h+"px";
+    lat.width = w*dpr; lat.height = h*dpr;
+    const lc = lat.getContext("2d"); lc.setTransform(dpr,0,0,dpr,0,0); lc.clearRect(0,0,w,h);
+    lc.strokeStyle = "rgba(124,92,255,.07)"; lc.lineWidth = 1;
+    const r = 46, dx = r*Math.sqrt(3), dy = r*1.5;
+    for (let row=-1; row<h/dy+1; row++) for (let col=-1; col<w/dx+1; col++) hex(lc, col*dx+(row%2?dx/2:0), row*dy, r);
+    const n = Math.round(Math.min(46, Math.max(18, w*h/24000)));
+    nodes = Array.from({length:n},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.2,vy:(Math.random()-.5)*.2,r:1.2+Math.random()*1.7,c:COLORS[Math.random()*4|0]}));
+    draw(true);
+  }
+  function draw(still){
+    ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,cv.width,cv.height); ctx.drawImage(lat,0,0);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    for (const p of nodes){
+      if (!still){ p.x += p.vx; p.y += p.vy; if (p.x<-10) p.x = w+10; if (p.x>w+10) p.x = -10; if (p.y<-10) p.y = h+10; if (p.y>h+10) p.y = -10; }
+    }
+    for (let a=0;a<nodes.length;a++) for (let b=a+1;b<nodes.length;b++){
+      const dx = nodes[a].x-nodes[b].x, dy = nodes[a].y-nodes[b].y, d = Math.hypot(dx,dy);
+      if (d<120){ ctx.strokeStyle = `rgba(${nodes[a].c},${(1-d/120)*.22})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(nodes[a].x,nodes[a].y); ctx.lineTo(nodes[b].x,nodes[b].y); ctx.stroke(); }
+    }
+    for (const p of nodes){ ctx.fillStyle = `rgba(${p.c},.7)`; ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,6.2832); ctx.fill(); }
+  }
+  function loop(){ if (!document.hidden) draw(false); requestAnimationFrame(loop); }
+  let t; addEventListener("resize",()=>{ clearTimeout(t); t = setTimeout(size,200); });
+  size();
+  if (!reduceMotion) requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
